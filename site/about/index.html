@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>About · Radhakrishna Kamaraju</title>
-<meta name="description" content="RK's path: twenty years in automotive IT, delivery leadership, AI for manufacturing, digital transformation, and now building AI agents in public.">
+<meta name="description" content="RK's path in four phases: automotive IT, customer delivery, AI enablement and digital transformation, plus hands-on AI engineering.">
 <meta property="og:title" content="About Radhakrishna Kamaraju">
-<meta property="og:description" content="Twenty years of large programmes, now building.">
+<meta property="og:description" content="Twenty years, four phases, still building.">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1B2D'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%23F2A33A'%3ERK%3C/text%3E%3C/svg%3E">
 <style>
@@ -40,14 +40,33 @@ h1,h2,p{margin:0}
 .hero p.lead{margin-top:18px;max-width:680px;font-size:19px;line-height:1.6;color:var(--body)}
 section{padding:56px 0;border-top:1px solid var(--line)}
 section h2{font-size:28px;font-weight:600;margin-bottom:24px}
-.path{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:28px 20px;list-style:none;margin:0;padding:0}
-.path li{display:flex;flex-direction:column;gap:12px}
-.path li::before{content:"";height:8px;border-radius:4px;background:var(--accent)}
-.path li.now::before{background:var(--line)}
-.path .when{font-family:var(--mono);font-size:13px;letter-spacing:.1em;color:var(--muted)}
-.path li.now .when{color:var(--accent)}
-.path .role{font-size:21px;font-weight:700}
-.path .desc{font-size:16px;line-height:1.5;color:var(--body)}
+#path-h{margin-bottom:32px}
+.path{list-style:none;margin:0;padding:0}
+/* every row shares the same columns, so years, titles and text always line up */
+.path>li{display:grid;grid-template-columns:170px 20px minmax(0,1fr);column-gap:24px}
+.when{font-family:var(--mono);font-size:14px;letter-spacing:.06em;color:var(--muted);line-height:28px;white-space:nowrap}
+.rail{position:relative}
+.rail::before{content:"";position:absolute;left:3px;top:8px;width:12px;height:12px;border-radius:50%;background:var(--accent)}
+.rail::after{content:"";position:absolute;left:8px;top:26px;bottom:-2px;width:2px;background:var(--line)}
+.path>li:last-child .rail::after{display:none}
+.entry{padding-bottom:40px;max-width:720px}
+.path>li:last-child .entry{padding-bottom:0}
+.path h3,.side h3{margin:0;font-size:21px;line-height:28px}
+.entry p{margin-top:10px;font-size:16px;line-height:1.6;color:var(--body)}
+.learned{margin-top:16px;font-size:15px;line-height:1.55;color:var(--body)}
+.learned b{font-family:var(--mono);font-size:13px;letter-spacing:.1em;font-weight:500;color:var(--accent)}
+.learned ul{margin:8px 0 0;padding-left:18px}
+.learned li{margin-top:6px}
+.learned li::marker{color:var(--accent)}
+.learned strong{color:var(--text);font-weight:600}
+.side{margin-top:40px;background:var(--card);border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:24px}
+.side h3{margin-bottom:6px}
+.side p:last-child{color:var(--body);line-height:1.6}
+@media (max-width:640px){
+  .path>li{grid-template-columns:20px minmax(0,1fr);column-gap:14px}
+  .rail{grid-column:1;grid-row:1 / span 2}
+  .when,.entry{grid-column:2}
+}
 .text{max-width:720px;font-size:17px;line-height:1.65;color:var(--body)}
 .btns{margin-top:24px;display:flex;flex-wrap:wrap;gap:10px}
 .btn{display:inline-flex;align-items:center;min-height:44px;padding:12px 20px;border-radius:12px;font-weight:600;font-size:15px;background:var(--accent);color:var(--bg)}
@@ -70,20 +89,65 @@ section h2{font-size:28px;font-weight:600;margin-bottom:24px}
 <main class="wrap">
   <div class="hero">
     <p class="label accent">ABOUT</p>
-    <h1>Twenty years of large programmes, now building.</h1>
-    <p class="lead">I spent two decades in automotive IT, most recently leading delivery and digital transformation. Now I build AI agents myself and share what I learn.</p>
+    <h1>Twenty years, four phases, still building.</h1>
+    <p class="lead">From software developer to enterprise transformation leader: two decades in automotive IT. Today, I pair multi-million-scale delivery governance with hands-on AI agent engineering.</p>
   </div>
 
   <section aria-labelledby="path-h">
     <p class="label">MY PATH</p>
     <h2 id="path-h">How I got here.</h2>
     <ol class="path">
-      <li><span class="when">BEFORE 2020</span><span class="role">Automotive IT</span><span class="desc">Where I learned how large programmes really work.</span></li>
-      <li><span class="when">2020 TO 2025</span><span class="role">Delivery lead</span><span class="desc">Ran delivery for a Japanese automotive OEM's European headquarters.</span></li>
-      <li><span class="when">2025</span><span class="role">AI enablement</span><span class="desc">Moved into AI for manufacturing: offerings and partnerships.</span></li>
-      <li><span class="when">2026</span><span class="role">Transformation office</span><span class="desc">Embedded in digital transformation at a global powertrain JV.</span></li>
-      <li class="now"><span class="when">NOW</span><span class="role">Building and sharing</span><span class="desc">Building my own agents and sharing what I learn.</span></li>
+      <li>
+        <span class="when">2006 – 2020</span><span class="rail" aria-hidden="true"></span>
+        <div class="entry">
+          <h3>Automotive IT</h3>
+          <p>Grew from software developer to customer-facing systems analyst, then project manager.</p>
+          <div class="learned"><b>LEARNED</b><ul>
+            <li><strong>Developer:</strong> the full software development life cycle</li>
+            <li><strong>Systems analyst:</strong> turning business needs into working software, through UAT, deployment and hypercare</li>
+            <li><strong>Project manager:</strong> stakeholders, planning, cost and schedule variance, resourcing and full delivery ownership</li>
+          </ul></div>
+        </div>
+      </li>
+      <li>
+        <span class="when">2020 – 2025</span><span class="rail" aria-hidden="true"></span>
+        <div class="entry">
+          <h3>Customer Delivery Manager</h3>
+          <p>Led delivery and growth for a Japanese automotive OEM's European headquarters.</p>
+          <div class="learned"><b>LEARNED</b><ul>
+            <li>Operational trust comes first; it earns the right to shape larger bids</li>
+            <li>Multi-year roadmaps need hands-on governance across onsite and offshore teams</li>
+          </ul></div>
+        </div>
+      </li>
+      <li>
+        <span class="when">2025</span><span class="rail" aria-hidden="true"></span>
+        <div class="entry">
+          <h3>AI Enablement</h3>
+          <p>Developed AI offerings and partnerships for manufacturing.</p>
+          <div class="learned"><b>LEARNED</b><ul>
+            <li>An AI use case needs a measurable return and a clear path into existing systems</li>
+            <li>A good demo is only the start of a repeatable offering</li>
+          </ul></div>
+        </div>
+      </li>
+      <li>
+        <span class="when">2026 – now</span><span class="rail" aria-hidden="true"></span>
+        <div class="entry">
+          <h3>Digital Transformation Office</h3>
+          <p>Embedded in digital transformation at a global powertrain JV.</p>
+          <div class="learned"><b>LEARNING</b><ul>
+            <li>How to set clear criteria for deciding what to fund first</li>
+            <li>How to turn executive reporting into something people can act on</li>
+          </ul></div>
+        </div>
+      </li>
     </ol>
+    <div class="side">
+      <p class="label accent">IN PRACTICE</p>
+      <h3>Hands-on AI engineering</h3>
+      <p>I build my own assistants and self-hosted agents with Claude, Docker and Linux, with guardrails, and document what I learn in public.</p>
+    </div>
     <div class="btns"><a class="btn" href="/Radhakrishna-Kamaraju-Resume.pdf" target="_blank" rel="noopener">Résumé (PDF)</a></div>
   </section>
 
