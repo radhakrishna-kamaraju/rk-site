@@ -25,7 +25,7 @@ h1{font-size:25pt;font-weight:700;letter-spacing:-.015em;color:var(--ink);line-h
 h2{font-size:10.6pt;font-weight:700;color:var(--head);margin:0 0 5pt}
 .col>section+section{margin-top:9pt}
 .sub{margin-top:0}
-.side{display:flex;flex-direction:column;justify-content:space-between}
+.side{display:flex;flex-direction:column;justify-content:space-between;gap:9pt}
 .side>section+section{margin-top:0}
 
 /* projects */
@@ -63,6 +63,16 @@ li b{color:var(--ink);font-weight:700}
 .ed p.legend{font-size:7.5pt;color:var(--muted);margin-top:3pt;line-height:1.35}
 .ed p{margin-top:1.6pt}
 .ed b{color:var(--ink)}
+.certs{display:grid;grid-template-columns:1fr 1fr;gap:1.6pt 8pt;margin-top:2.4pt}
+/* three shared rows, so section headings line up across both columns */
+.cols{row-gap:9pt;align-items:start}
+.col,.col.side{display:contents}
+.col>section,.col>section+section,.side>section+section{margin-top:0}
+.col:not(.side)>section{grid-column:1}
+.side>section{grid-column:2}
+.col>section:nth-child(1){grid-row:1}
+.col>section:nth-child(2){grid-row:2}
+.col>section:nth-child(3){grid-row:3}
 </style>
 </head>
 <body>
@@ -73,7 +83,7 @@ li b{color:var(--ink);font-weight:700}
     <p class="tag">Digital transformation and AI delivery leader with twenty years of experience in automotive IT. Now building agents, assistants and assessments with AI.</p>
   </div>
   <div class="contact">
-    <span>radhakrishna.kamaraju@gmail.com</span>
+    <span>hello@radhakrishnakamaraju.com</span>
     <span>radhakrishnakamaraju.com</span>
     <span>Paris, France</span>
   </div>
@@ -83,35 +93,7 @@ li b{color:var(--ink);font-weight:700}
 <div class="col">
 
 <section>
-  <h2>Building with AI</h2>
-
-  <div class="proj">
-    <div class="ph"><h3>Industrial AI Index</h3><span class="url">industrial-ai.radhakrishnakamaraju.com</span></div>
-    <p>Free AI-readiness assessment for manufacturers: a questionnaire across four areas, scored and turned into a tailored report written by Claude. Safe in public: server-side validation and prompt, per-visitor and daily limits, nothing stored, and a rule-based fallback if the AI is unavailable.</p>
-    <div class="chips"><span>Claude API</span><span>Node.js</span><span>Docker</span><span>Playwright tests</span></div>
-  </div>
-
-  <div class="proj">
-    <div class="ph"><h3>Clawdia</h3><span class="url">personal AI assistant</span></div>
-    <p>An assistant I run on my own server and talk to on Telegram, with the whole build documented in a ten-day public series.</p>
-    <div class="chips"><span>OpenClaw</span><span>Claude API</span><span>Telegram</span><span>Docker</span><span>Self-hosted</span></div>
-  </div>
-
-  <div class="proj">
-    <div class="ph"><h3>Ask this site</h3><span class="url">assistant on my website</span></div>
-    <p>Answers only from a curated knowledge file. Declines private or off-topic requests, ignores attempts to override its rules, strips unlisted links, and runs under rate limits and a spend cap.</p>
-    <div class="chips"><span>Claude API</span><span>Prompt guardrails</span><span>Rate limiting</span><span>HTML</span></div>
-  </div>
-
-  <div class="proj">
-    <div class="ph"><h3>Personal website and its pipeline</h3><span class="url">radhakrishnakamaraju.com</span></div>
-    <p>Site, assessment and assistant run as separate containers behind one HTTPS proxy, with push-to-deploy from GitHub. Built end to end with AI-assisted development and tested in a real browser.</p>
-    <div class="chips"><span>GitHub</span><span>Traefik</span><span>Cloudflare</span><span>Linux VPS</span></div>
-  </div>
-</section>
-
-<section>
-  <h2>Relevant Experience</h2>
+  <h2>Experience</h2>
 
   <div class="job">
     <div class="row"><h3>PMO &amp; Digital Transformation Lead</h3><span class="when">March 2026 &ndash; Present</span></div>
@@ -128,20 +110,59 @@ li b{color:var(--ink);font-weight:700}
     <ul>
       <li>Built AWS and NVIDIA partnerships to co-develop AI solutions for European manufacturers, and qualified AI use cases against quantified ROI.</li>
       <li>Designed commercial and pricing models for the manufacturing AI practice.</li>
-      <li>Led a carve-out progress assessment that led to my current engagement.</li>
     </ul>
   </div>
 
   <div class="job">
     <div class="row"><h3>Customer Delivery Manager</h3><span class="when">April 2020 &ndash; June 2025</span></div>
     <p class="org">Tech Mahindra, for the European HQ of a Japanese automotive OEM</p>
-    <p class="scope">Delivery lead accountable for IT services across Sales &amp; Marketing, Admin &amp; Finance and Aftersales: a portfolio of about &euro;10M total contract value, with teams of up to 120 across onsite and offshore, delivered with SAFe and waterfall.</p>
     <ul>
-      <li><b>Owned the Aftersales SAP programme end to end,</b> from first change request to handover: delivery, governance and every RFP response.</li>
-      <li><b>Grew it from a &euro;20K change request into a strategic account.</b> Resolved long-standing incidents, delivered two major enhancements on time, then won a &euro;1M forecasting and order replenishment programme on a fixed-price basis.</li>
-      <li>That led to an S/4HANA assessment and the win of Phase 1 of the S/4HANA transformation for the Aftersales warehouse, which I handed over to the SAP delivery practice.</li>
-      <li><b>Led cloud modernisation</b> for the Total Customer Satisfaction function, re-platforming legacy applications onto AWS, Talend and Tableau.</li>
+      <li>Led delivery and growth for the client&rsquo;s Sales, Finance and Aftersales IT at multi-million-euro scale, with onsite and offshore teams.</li>
+      <li>Grew a small change request into a strategic account, including an SAP Aftersales programme and an S/4HANA phase.</li>
+      <li>Led cloud modernisation of legacy applications onto AWS.</li>
     </ul>
+  </div>
+
+  <div class="job">
+    <div class="row"><h3>Software Developer, Systems Analyst, Project Manager</h3><span class="when">2006 &ndash; 2020</span></div>
+    <p class="org">Automotive IT</p>
+    <ul>
+      <li>Developer: built a strong foundation in the software development life cycle.</li>
+      <li>Systems analyst, customer-facing: requirements, development, UAT, deployment and hypercare.</li>
+      <li>Project manager: stakeholders, planning, cost and schedule variance, resourcing and delivery ownership.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <h2>Building with AI</h2>
+
+  <div class="proj">
+    <div class="ph"><h3>Industrial AI Index</h3><span class="url">industrial-ai.radhakrishnakamaraju.com</span></div>
+    <p>Free AI-readiness assessment for manufacturers, with a report written by Claude, usage limits and a rule-based fallback.</p>
+    <div class="chips"><span>Claude API</span><span>Node.js</span><span>Docker</span><span>Playwright tests</span></div>
+  </div>
+
+  <div class="proj">
+    <div class="ph"><h3>Clawdia</h3><span class="url">personal AI assistant</span></div>
+    <p>An assistant on my own server that I talk to on Telegram, documented in a ten-day public series.</p>
+    <div class="chips"><span>OpenClaw</span><span>Claude API</span><span>Telegram</span><span>Docker</span><span>Self-hosted</span></div>
+  </div>
+
+  <div class="proj">
+    <div class="ph"><h3>Ask this site and my website</h3><span class="url">radhakrishnakamaraju.com</span></div>
+    <p>A guarded, rate-limited assistant answering from curated content, on a site I run in containers with push-to-deploy.</p>
+    <div class="chips"><span>Claude API</span><span>Prompt guardrails</span><span>GitHub</span><span>Traefik</span><span>Cloudflare</span><span>Linux VPS</span></div>
+  </div>
+</section>
+
+<section class="ed">
+  <h2>Education &amp; Certifications</h2>
+  <p><b>B.E. Electronics &amp; Communication</b>, Anna University, Chennai</p>
+  <div class="certs">
+    <span>AWS Certified Solutions Architect, Associate</span><span>DeepLearning.AI Deep Learning Specialization</span>
+    <span>AWS Generative AI Essentials</span><span>Tech Mahindra AI Brown Belt</span>
+    <span>NVIDIA AI Sales Curriculum</span><span>SAFe 5.0 Agilist</span>
   </div>
 </section>
 
@@ -170,12 +191,6 @@ li b{color:var(--ink);font-weight:700}
 </section>
 
 <section class="ed">
-  <h2>Education &amp; Certifications</h2>
-  <p><b>B.E. Electronics &amp; Communication</b><br>Anna University, Chennai</p>
-  <p>AWS Certified Solutions Architect, Associate<br>AWS Generative AI Essentials<br>NVIDIA AI Sales Curriculum<br>DeepLearning.AI Deep Learning Specialization<br>Tech Mahindra AI Brown Belt<br>SAFe 5.0 Agilist</p>
-</section>
-
-<section class="ed">
   <h2>Languages</h2>
   <p><b>English</b> C2<br><b>French</b> B1 (TEF certified)<br><b>Telugu</b> C2<br><b>Hindi</b> B2<br><b>Tamil</b> B1</p>
   <p class="legend">CEFR: B1 Intermediate · B2 Upper intermediate · C1 Advanced · C2 Mastery</p>
@@ -183,7 +198,7 @@ li b{color:var(--ink);font-weight:700}
 
 <section class="ed">
   <h2>Beyond work</h2>
-  <p>Fashion photographer covering Paris Haute Couture Week with select designers.<br>Aspirational runner: 10K personal best 1h 07min.</p>
+  <p>Fashion photographer covering Paris Haute Couture Week with select designers.<br>Recreational runner: 10K personal best 1h 07min.</p>
 </section>
 </div>
 </div>
