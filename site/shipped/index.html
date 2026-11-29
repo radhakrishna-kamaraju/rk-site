@@ -28,8 +28,9 @@ a{color:var(--text);text-decoration:none}
 a:hover{color:var(--accent)}
 a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:6px}
 h1,h2,h3,p{margin:0}
-.wrap{max-width:880px;margin:0 auto;padding:0 32px}
-@media (max-width:560px){.wrap{padding:0 20px}}
+/* same outer column as the header; the reading column starts under the logo */
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+main{max-width:816px}
 
 .top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:24px 0}
 .mark{font-family:var(--mono);font-weight:500;font-size:18px;letter-spacing:2px;color:var(--accent);padding:12px 0}

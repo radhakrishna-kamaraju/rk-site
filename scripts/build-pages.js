@@ -163,6 +163,7 @@ const NEWSLETTER = 'https://www.linkedin.com/build-relation/newsletter-follow?en
 
 function chromeCss() {
   return `<style>
+html{scrollbar-gutter:stable}
 .sh-head,.sh-foot{display:block;margin:0;padding:0;font-size:16px;line-height:1.2;color:#C9D2DE;background:#0F1B2D;font-family:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased}
 .sh-head{border-bottom:1px solid #2A3C57}
 .sh-foot{border-top:1px solid #2A3C57;margin-top:48px;width:100%}
@@ -186,7 +187,7 @@ function chromeCss() {
 
 function header(page) {
   const items = [
-    ['projects', 'Projects', fs.existsSync(path.join(SITE, 'projects', 'index.html')) ? '/projects/' : '/#work'],
+    ['projects', 'Projects', '/projects/'],
     ['learn', 'Learn about AI', '/upskill/'],
     ['notes', 'Notes', '/#notes'],
     ['about', 'About', '/about/'],
