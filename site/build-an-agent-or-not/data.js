@@ -1,5 +1,5 @@
 // Build an agent or not The questions and the rules that turn answers into a verdict.
-// Read by agent-or-not/index.html (in the browser) and scripts/build-knowledge.js
+// Read by build-an-agent-or-not/index.html (in the browser) and scripts/build-knowledge.js
 // (the "Ask this site" assistant), so both always describe the same checklist.
 //
 // The criteria follow the public article "How Anthropic's engineers turn ideas into

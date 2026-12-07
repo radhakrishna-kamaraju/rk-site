@@ -127,12 +127,12 @@ window.PROJECTS = [
     cta: { text: "See The Results", href: "/evals/" }
   },
   {
-    slug: "agent-or-not", title: "Build an agent or not",
+    slug: "build-an-agent-or-not", title: "Build an agent or not",
     status: "live", kind: "tool", audience: "build",
     firstLive: "2026-12-07",
     oneLiner: "A go/no-go check before you build an AI agent. 20 questions rule out a script, a single AI call or an existing tool, then test fit, value and readiness.",
     short: "does your idea really need an AI agent?",
-    cta: { text: "Check Your Idea", href: "/agent-or-not/" }
+    cta: { text: "Check Your Idea", href: "/build-an-agent-or-not/" }
   },
   {
     slug: "personal-os", title: "Personal OS",
