@@ -1,4 +1,4 @@
-// Agent or Not? The questions and the rules that turn answers into a verdict.
+// Build an agent or not The questions and the rules that turn answers into a verdict.
 // Read by agent-or-not/index.html (in the browser) and scripts/build-knowledge.js
 // (the "Ask this site" assistant), so both always describe the same checklist.
 //
