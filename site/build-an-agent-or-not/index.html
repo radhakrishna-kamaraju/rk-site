@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build an agent or not · Radhakrishna Kamaraju</title>
+<meta name="description" content="A free go/no-go check before you build an AI agent. 20 questions rule out simpler options (a script, a single AI call, an existing tool) and test fit, value and readiness.">
+<meta property="og:title" content="Build an agent or not">
+<meta property="og:description" content="Does your idea really need an AI agent? 20 questions, a go/no-go verdict and the reasons. No sign-up.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230F1B2D'/%3E%3Ctext x='32' y='42' font-family='monospace' font-size='26' font-weight='700' text-anchor='middle' fill='%23F2A33A'%3ERK%3C/text%3E%3C/svg%3E">
+<style>
+@font-face{font-family:"Space Grotesk";font-weight:400;font-display:swap;src:url("../fonts/space-grotesk-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:500;font-display:swap;src:url("../fonts/space-grotesk-latin-500-normal.woff2") format("woff2")}
+@font-face{font-family:"Space Grotesk";font-weight:700;font-display:swap;src:url("../fonts/space-grotesk-latin-700-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:400;font-display:swap;src:url("../fonts/ibm-plex-mono-latin-400-normal.woff2") format("woff2")}
+@font-face{font-family:"IBM Plex Mono";font-weight:500;font-display:swap;src:url("../fonts/ibm-plex-mono-latin-500-normal.woff2") format("woff2")}
+
+:root{
+  --bg:#0F1B2D; --text:#F4F1EA; --muted:#A9B4C4; --body:#C9D2DE;
+  --card:#17283F; --line:#2A3C57; --accent:#F2A33A; --go:#4ADE80; --nogo:#F87171;
+  --sans:"Space Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--sans);-webkit-font-smoothing:antialiased}
+a{color:var(--text);text-decoration:none}
+a:hover{color:var(--accent)}
+a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,summary:focus-visible{outline:3px solid var(--accent);outline-offset:4px;border-radius:6px}
+h1,h2,h3,p{margin:0}
+[hidden]{display:none!important}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+main{max-width:816px}
+.label{font-family:var(--mono);font-size:15px;letter-spacing:3px;color:var(--muted)}
+.label.accent{color:var(--accent)}
+
+.hero{padding:48px 0 40px;display:flex;flex-direction:column;gap:24px}
+.hero h1{font-weight:700;font-size:clamp(36px,5.6vw,68px);line-height:1.05;letter-spacing:-0.02em}
+.hero h1 span{color:var(--accent)}
+.lead{font-size:clamp(18px,1.7vw,22px);line-height:1.5;color:var(--body);max-width:680px}
+.facts{display:flex;flex-wrap:wrap;gap:12px;list-style:none;margin:0;padding:0}
+.facts li{font-family:var(--mono);font-size:14px;letter-spacing:1px;color:var(--body);border:2px solid var(--line);border-radius:999px;padding:8px 16px}
+.idea{display:flex;flex-direction:column;gap:10px}
+.idea label{font-size:18px;font-weight:500}
+.idea small{font-size:15px;color:var(--muted)}
+textarea{width:100%;min-height:96px;font:inherit;font-size:18px;line-height:1.5;color:var(--text);background:var(--card);border:2px solid var(--line);border-radius:14px;padding:14px 18px;resize:vertical}
+textarea::placeholder{color:var(--muted)}
+.examples{font-size:16px;color:var(--muted);line-height:1.6}
+.examples a{color:var(--body);text-decoration:underline;text-underline-offset:3px}
+
+button{font:inherit;cursor:pointer}
+.btn{font-size:18px;padding:16px 28px;border-radius:14px;font-weight:700;background:var(--accent);color:var(--bg);border:0;min-height:56px}
+.btn:hover{filter:brightness(1.08)}
+.btn[disabled]{opacity:.45;cursor:not-allowed;filter:none}
+.btn.ghost{background:none;color:var(--text);font-weight:500;border:2px solid var(--line)}
+.btn.ghost:hover{border-color:var(--accent);color:var(--accent);filter:none}
+.btn.small{font-size:16px;padding:12px 20px;min-height:48px}
+
+.box{background:var(--card);border-radius:24px;padding:32px;border:3px solid var(--line);display:flex;flex-direction:column;gap:28px}
+@media (max-width:560px){.box{padding:24px 20px}}
+.step{display:flex;justify-content:space-between;align-items:center;gap:16px;font-family:var(--mono);font-size:14px;letter-spacing:2px;color:var(--muted)}
+.dots{display:flex;gap:8px}
+.dots i{width:28px;height:6px;border-radius:3px;background:var(--line)}
+.dots i.on{background:var(--accent)}
+.sec h2{font-size:clamp(26px,3.2vw,36px);font-weight:700;letter-spacing:-0.01em;line-height:1.15;margin-bottom:10px}
+.sec .hint{font-size:17px;line-height:1.5;color:var(--body)}
+fieldset{border:0;border-top:2px solid var(--line);margin:0;padding:24px 0 0;display:flex;flex-direction:column;gap:12px}
+legend{float:left;width:100%;padding:0;font-size:20px;font-weight:600;line-height:1.35}
+legend .n{font-family:var(--mono);font-size:13px;letter-spacing:2px;color:var(--accent);display:block;margin-bottom:6px;font-weight:400}
+fieldset .q-hint{clear:both;font-size:16px;line-height:1.5;color:var(--muted)}
+.opts{display:flex;flex-wrap:wrap;gap:10px}
+.opt{position:relative}
+.opt input{position:absolute;opacity:0;inset:0;width:100%;height:100%;margin:0;cursor:pointer}
+.opt span{display:flex;align-items:center;min-height:48px;border:2px solid var(--line);border-radius:12px;padding:10px 18px;font-size:17px;font-weight:500}
+.opt input:hover+span{border-color:var(--muted)}
+.opt input:checked+span{border-color:var(--accent);background:rgba(242,163,58,.12)}
+.opt input:focus-visible+span{outline:3px solid var(--accent);outline-offset:3px}
+.nav{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.left{font-family:var(--mono);font-size:13px;letter-spacing:1px;color:var(--muted)}
+
+.result{display:flex;flex-direction:column;gap:28px;padding:40px 0 40px}
+#quiz{padding:40px 0 8px}
+.verdict{border-radius:24px;padding:32px;border:3px solid var(--line);background:var(--card);display:flex;flex-direction:column;gap:12px}
+.verdict .big{font-family:var(--mono);font-weight:500;font-size:clamp(40px,7vw,72px);letter-spacing:2px;line-height:1}
+.verdict h2{font-size:clamp(24px,3vw,34px);letter-spacing:-0.01em;line-height:1.15}
+.verdict p{font-size:18px;line-height:1.55;color:var(--body)}
+.verdict.go{border-color:var(--go)}.verdict.go .big{color:var(--go)}
+.verdict.later{border-color:var(--accent)}.verdict.later .big{color:var(--accent)}
+.verdict.nogo{border-color:var(--nogo)}.verdict.nogo .big{color:var(--nogo)}
+.your-idea{font-size:17px;line-height:1.5;color:var(--body);border-left:3px solid var(--line);padding-left:16px;white-space:pre-wrap}
+.snap{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px}
+.snap div{background:var(--card);border-radius:18px;padding:20px;display:flex;flex-direction:column;gap:6px}
+.snap .k{font-family:var(--mono);font-size:13px;letter-spacing:2px;color:var(--muted)}
+.snap .v{font-size:22px;font-weight:700}
+.snap .s{font-size:14px;color:var(--muted)}
+.block h3{font-family:var(--mono);font-size:14px;font-weight:400;letter-spacing:2px;color:var(--muted);margin-bottom:12px}
+.block ul,.block ol{margin:0;padding:0 0 0 22px;display:flex;flex-direction:column;gap:10px;font-size:18px;line-height:1.55;color:var(--body)}
+.block li b{color:var(--text);font-weight:600}
+details.answers{background:var(--card);border-radius:18px;padding:0 20px}
+details.answers summary{cursor:pointer;padding:18px 0;font-family:var(--mono);font-size:14px;letter-spacing:2px;color:var(--muted)}
+details.answers table{width:100%;border-collapse:collapse;margin-bottom:18px;font-size:16px}
+details.answers th{text-align:left;font-family:var(--mono);font-size:12px;letter-spacing:2px;color:var(--accent);font-weight:400;padding:18px 0 6px}
+details.answers td{padding:8px 0;border-top:1px solid var(--line);color:var(--body);vertical-align:top}
+details.answers td:last-child{text-align:right;color:var(--text);white-space:nowrap;padding-left:16px}
+.actions{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.fine{font-family:var(--mono);font-size:13px;letter-spacing:1px;color:var(--muted);line-height:1.6}
+.fine a{color:var(--body);text-decoration:underline}
+.how{padding:8px 0 24px;display:flex;flex-direction:column;gap:14px}
+.how ol{margin:0;padding:0 0 0 22px;display:flex;flex-direction:column;gap:8px;font-size:17px;line-height:1.55;color:var(--body)}
+
+@media print{
+  :root{--bg:#fff;--text:#111;--muted:#555;--body:#222;--card:#fff;--line:#bbb;--accent:#9a5b00;--go:#14703a;--nogo:#a11d1d}
+  body{background:#fff}
+  .actions,.hero,#quiz,.noprint{display:none!important}
+  .wrap,main{max-width:none;padding:0}
+  .snap div,details.answers{border:1px solid #bbb}
+  details.answers summary{display:none}
+}
+</style>
+<!-- build:chromecss -->
+<!-- /build:chromecss -->
+</head>
+<body>
+<!-- build:header -->
+<a href="/">RK</a>
+<!-- /build:header -->
+<div class="wrap">
+
+<main id="main">
+
+<div class="hero" id="intro">
+  <p class="label accent">BUILD AN AGENT OR NOT &middot; FREE</p>
+  <h1>Does your idea really need <span>an AI agent?</span></h1>
+  <p class="lead">Many agent ideas turn out to be a script, a single AI call or a tool you already pay for. Answer 20 questions and get a go/no-go verdict, with the reasons and what to do next.</p>
+  <ul class="facts">
+    <li>4 STEPS</li><li>20 QUESTIONS</li><li>ABOUT 3 MINUTES</li><li>NO SIGN-UP</li>
+  </ul>
+  <div class="idea">
+    <label for="idea">Your idea, in a sentence or two</label>
+    <small>Optional. It helps you keep the result in context. It stays in this browser and is not in the share link.</small>
+    <textarea id="idea" maxlength="400" placeholder="e.g. An agent that reads supplier invoices, checks them against the contract and purchase order, and drafts a note for every mismatch."></textarea>
+  </div>
+  <div><button class="btn" id="start" type="button">Start the check</button></div>
+  <p class="examples">Or see two worked examples: <a href="?ex=1">sorting support emails</a> and <a href="?ex=2">checking supplier invoices</a>.</p>
+  <div class="how">
+    <p class="label">HOW THE VERDICT WORKS</p>
+    <ol id="rules"></ol>
+  </div>
+</div>
+
+<section id="quiz" hidden aria-live="polite">
+  <form class="box" id="form" novalidate>
+    <div class="step"><span id="stepTxt"></span><span class="dots" id="dots" aria-hidden="true"></span></div>
+    <div class="sec" id="sec"></div>
+    <div class="nav">
+      <button class="btn ghost small" type="button" id="back">Back</button>
+      <span class="left" id="left"></span>
+      <button class="btn small" type="submit" id="next" disabled>Next</button>
+    </div>
+  </form>
+</section>
+
+<section class="result" id="result" hidden>
+  <div class="verdict" id="verdict" tabindex="-1">
+    <p class="label" id="vLabel">THE VERDICT</p>
+    <p class="big" id="vBig"></p>
+    <h2 id="vHead"></h2>
+    <p id="vText"></p>
+  </div>
+  <p class="your-idea" id="vIdea" hidden></p>
+  <div class="snap" id="snap"></div>
+  <div class="block"><h3>WHY</h3><ul id="why"></ul></div>
+  <div class="block"><h3 id="nextH">WHAT TO DO NEXT</h3><ol id="nextList"></ol></div>
+  <details class="answers"><summary>YOUR 20 ANSWERS</summary><div id="answers"></div></details>
+
+  <div class="actions">
+    <button class="btn small" type="button" id="pdf">Download PDF</button>
+    <button class="btn ghost small" type="button" id="share">Copy share link</button>
+    <button class="btn ghost small" type="button" id="redo">Start again</button>
+  </div>
+  <p class="fine">A checklist, not a decision: a person who knows the work should make the call. Your answers stay in this browser and nothing is sent to a server. The criteria follow <a id="src" rel="noopener" href="#">How Anthropic's engineers turn ideas into AI agents</a>; the questions and scoring are my own. Not affiliated with or endorsed by Anthropic.</p>
+</section>
+
+</main>
+
+</div>
+<!-- build:footer -->
+<!-- /build:footer -->
+
+<script src="data.js"></script>
+<script>
+(function(){
+  var D=window.AGENTCHECK,S=D.sections;
+  var $=function(id){return document.getElementById(id)};
+  function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+  var ALL=[];S.forEach(function(s,si){s.questions.forEach(function(q){ALL.push({s:si,q:q})})});
+  var EXAMPLES={
+    "1":{idea:"Sort incoming support emails into six categories and route each to the right queue.",v:"nnynnpyyynyyynyyyyyy"},
+    "2":{idea:"Check supplier invoices against the contract and purchase order, and draft a note for every mismatch for a person to approve.",v:"nppnnyyyyyyyyyyydyyd"}
+  };
+  var a={},sec=0,idea="";
+  var KEY="build-an-agent-or-not:idea";
+  function store(v){try{if(v===undefined)return localStorage.getItem(KEY)||"";localStorage.setItem(KEY,v)}catch(e){return ""}}
+
+  $("src").href=D.source.href;
+  D.rules.forEach(function(r){$("rules").appendChild(el("li",null,r))});
+
+  /* ---------- questions ---------- */
+  function done(si){return S[si].questions.every(function(q){return a[q[0]]})}
+  function drawSec(){
+    var s=S[sec],box=$("sec");box.textContent="";
+    $("stepTxt").textContent=s.label;
+    var dots=$("dots");dots.textContent="";
+    S.forEach(function(_,n){var d=el("i");if(n<=sec)d.className="on";dots.appendChild(d)});
+    var h=el("h2",null,s.title);h.tabIndex=-1;h.id="secH";box.appendChild(h);
+    box.appendChild(el("p","hint",s.intro));
+    s.questions.forEach(function(q,n){
+      var fs=el("fieldset"),lg=el("legend");
+      lg.appendChild(el("span","n",(n+1)+" / "+q[1].toUpperCase()));lg.appendChild(document.createTextNode(q[2]));
+      fs.appendChild(lg);
+      if(q[3])fs.appendChild(el("p","q-hint",q[3]));
+      var g=el("div","opts");
+      s.answers.forEach(function(o){
+        var lab=el("label","opt"),inp=el("input");inp.type="radio";inp.name=q[0];inp.value=o[0];
+        if(a[q[0]]===o[0])inp.checked=true;
+        inp.addEventListener("change",function(){a[q[0]]=o[0];upd()});
+        lab.appendChild(inp);lab.appendChild(el("span",null,o[1]));g.appendChild(lab);
+      });
+      fs.appendChild(g);box.appendChild(fs);
+    });
+    $("back").textContent=sec===0?"Cancel":"Back";
+    $("next").textContent=sec===S.length-1?"Show the verdict":"Next";
+    upd();
+  }
+  function upd(){
+    var left=S[sec].questions.filter(function(q){return !a[q[0]]}).length;
+    $("left").textContent=left?left+" LEFT":"";
+    $("next").disabled=left>0;
+  }
+  function show(which){["intro","quiz","result"].forEach(function(s){$(s).hidden=s!==which})}
+  function go(n){sec=n;show("quiz");drawSec();$("quiz").scrollIntoView();$("secH").focus({preventScroll:true})}
+
+  $("idea").value=idea=store();
+  $("idea").addEventListener("input",function(){idea=$("idea").value;store(idea)});
+  $("start").addEventListener("click",function(){go(0)});
+  $("back").addEventListener("click",function(){if(sec===0){show("intro");return}go(sec-1)});
+  $("form").addEventListener("submit",function(e){
+    e.preventDefault();
+    if(!done(sec))return;
+    if(sec<S.length-1){go(sec+1);return}
+    try{history.replaceState(null,"","?v="+code())}catch(e){}
+    drawResult(true);
+  });
+
+  /* ---------- the verdict ---------- */
+  function code(){return ALL.map(function(x){return a[x.q[0]]}).join("")}
+  function decode(v){
+    if(!v||v.length!==ALL.length)return false;
+    var out={};
+    for(var n=0;n<ALL.length;n++){
+      var ok=S[ALL[n].s].answers.map(function(o){return o[0]});
+      if(ok.indexOf(v[n])<0)return false;out[ALL[n].q[0]]=v[n];
+    }
+    a=out;return true;
+  }
+  var PT={y:2,p:1,n:0};
+  function score(si){return S[si].questions.reduce(function(t,q){return t+PT[a[q[0]]]},0)}
+  function name(k){for(var n=0;n<ALL.length;n++)if(ALL[n].q[0]===k)return ALL[n].q[1];return k}
+  function qs(si,v){return S[si].questions.filter(function(q){return a[q[0]]===v})}
+  function names(list){return list.map(function(q){return q[1]}).join(", ")}
+
+  function evaluate(){
+    var r={why:[],next:[]},simpler=S[0].questions;
+    var yes=qs(0,"y"),partly=qs(0,"p"),fit=score(1),worth=score(2),notYet=qs(3,"n"),dated=qs(3,"d");
+    r.fit=fit;r.worth=worth;r.yes=yes;r.partly=partly;r.ready=5-notYet.length;r.notYet=notYet;
+    // 1. Redirect: something simpler does the whole job.
+    if(yes.length||a.judg==="n"){
+      r.cls="nogo";r.big="NO-GO";r.label="REDIRECT";
+      r.head="Use something simpler than an agent.";
+      r.text="At least one simpler option covers the whole job. An agent would cost more to build, run and maintain, and be harder to trust.";
+      yes.forEach(function(q){r.why.push(["Simpler option: "+q[1]+". ",q[4]])});
+      if(a.judg==="n")r.why.push(["No judgment needed. ","You said each case follows fixed rules. Fixed rules belong in code, where they are fast, cheap and give the same answer every time."]);
+      r.nextH="WHAT TO DO INSTEAD";
+      r.next.push("Write the steps down as a flowchart, one box per decision. If every box has a rule, that flowchart is your specification.");
+      r.next.push("Build the simpler option and measure it for a few weeks.");
+      r.next.push("Come back if a step needs judgment the simpler option can't give. That step, not the whole process, may be agent-shaped.");
+      return r;
+    }
+    // 2. Backlog: not agent-shaped, or not worth it, yet.
+    var gates=[];
+    if(a.def==="n")gates.push(["Scope is not clear. ","Without a trigger, inputs and a definition of done, there is nothing to build or test against."]);
+    if(a.val==="n")gates.push(["No measurable value. ","If nobody can name the number it moves, nobody can tell whether it worked."]);
+    if(a.err==="n")gates.push(["Errors are not survivable. ","An agent will sometimes be wrong. Without a person or a check in between, one wrong output reaches the real world."]);
+    if(gates.length||fit<D.pass||worth<D.pass){
+      r.cls="nogo";r.big="NO-GO";r.label="BACKLOG";
+      r.head=fit<D.pass&&worth>=D.pass?"Not agent-shaped yet.":worth<D.pass&&fit>=D.pass?"Not worth building yet.":"Not now.";
+      r.text="Nothing simpler covers the whole job, but the idea doesn't yet clear the bar for an agent. Park it and revisit when the gaps below close.";
+      r.why=gates.slice();
+      if(fit<D.pass)r.why.push(["Agent fit "+fit+" of 10 (needs "+D.pass+"). ","Weak spots: "+names(qs(1,"n").concat(qs(1,"p")))+"."]);
+      if(worth<D.pass)r.why.push(["Worth it "+worth+" of 10 (needs "+D.pass+"). ","Weak spots: "+names(qs(2,"n").concat(qs(2,"p")))+"."]);
+      r.nextH="WHAT WOULD CHANGE THE VERDICT";
+      if(a.def!=="y")r.next.push("Write the trigger, the inputs and what done looks like, one sentence each.");
+      if(a.sop!=="y")r.next.push("Write the procedure a new colleague would follow. If you can't, an agent can't follow it either.");
+      if(a.val!=="y"||a.vol!=="y")r.next.push("Count how often the task happens and what each case costs today. That is the business case.");
+      if(a.err!=="y"||a.ctrl!=="y")r.next.push("Design the human review step: who checks what, before anything goes out.");
+      if(a.dur!=="y")r.next.push("Check whether the next model or tool release does this out of the box before you build it.");
+      if(!r.next.length)r.next.push("Firm up the Partly answers in steps 2 and 3, then run the check again.");
+      return r;
+    }
+    // 3 and 4. Agent-shaped and worth it.
+    r.why.push(["Agent fit "+fit+" of 10. ","The work spans steps, needs judgment and ends in something checkable."]);
+    r.why.push(["Worth it "+worth+" of 10. ","There is value, volume and a way to live with mistakes."]);
+    if(partly.length)r.why.push(["Build a hybrid. ","Some steps fit a simpler option ("+names(partly)+"). Use that for those steps and keep the agent for the judgment."]);
+    if(notYet.length){
+      r.cls="later";r.big="GO, NOT YET";r.label="DELAY";
+      r.head="The idea fits. Get ready first.";
+      r.text="This is a good agent candidate, but starting now would stall. Most schedule risk sits in readiness, so close these gaps first.";
+      r.why.push(["Not ready: "+names(notYet)+". ","Each of these needs to be in place, or have a firm date, before the build starts."]);
+      r.nextH="BEFORE YOU BUILD";
+      notYet.forEach(function(q){r.next.push(q[1]+": put it in place, or give it a firm date. "+q[3])});
+      r.next.push("Then run this check again. When every item has a date, it's a Go.");
+      return r;
+    }
+    r.cls="go";r.big="GO";r.label="BUILD";
+    r.head="This is worth building as an agent.";
+    r.text="Nothing simpler does the whole job, the work is agent-shaped, it pays back, and you are ready to start.";
+    if(dated.length)r.why.push(["Keep the dates: "+names(dated)+". ","A date that slips becomes the schedule risk."]);
+    r.nextH="WHAT TO DO NEXT";
+    r.next.push("On day one, write a short requirement document: the problem, today's workflow, scope, guardrails, success criteria and security.");
+    r.next.push("Redesign the process before you design the agent. Don't just automate today's steps.");
+    r.next.push("Agree the acceptance criteria in writing before you build, including the errors that must never happen and where a person checks.");
+    r.next.push("Build your tests from real cases, keep some aside that you never tune against, and weight the costly mistakes most.");
+    r.next.push("Run it in shadow mode next to the people doing the work, then roll out in phases with a rollback trigger and a named owner.");
+    return r;
+  }
+
+  function drawResult(focus){
+    var r=evaluate();
+    $("verdict").className="verdict "+r.cls;
+    $("vLabel").textContent="THE VERDICT · "+r.label;
+    $("vBig").textContent=r.big;$("vHead").textContent=r.head;$("vText").textContent=r.text;
+    idea=$("idea").value.trim();$("vIdea").hidden=!idea;$("vIdea").textContent=idea?"Your idea: "+idea:"";
+    var snap=$("snap");snap.textContent="";
+    [["SIMPLER OPTIONS",r.yes.length?r.yes.length+" cover it all":r.partly.length?r.partly.length+" cover part":"None fit",r.yes.length?"Redirect":r.partly.length?"Hybrid":"Rules out"],
+     ["AGENT FIT",r.fit+" / 10","Pass mark "+D.pass],
+     ["WORTH IT",r.worth+" / 10","Pass mark "+D.pass],
+     ["READY",r.ready+" / 5",r.notYet.length?"Gaps to close":"In place or dated"]].forEach(function(p){
+      var d=el("div");d.appendChild(el("span","k",p[0]));d.appendChild(el("span","v",p[1]));d.appendChild(el("span","s",p[2]));snap.appendChild(d)});
+    var why=$("why");why.textContent="";
+    r.why.forEach(function(w){var li=el("li");li.appendChild(el("b",null,w[0]));li.appendChild(document.createTextNode(w[1]));why.appendChild(li)});
+    $("nextH").textContent=r.nextH;
+    var nx=$("nextList");nx.textContent="";r.next.forEach(function(t){nx.appendChild(el("li",null,t))});
+    var ans=$("answers");ans.textContent="";var tb=el("table");
+    S.forEach(function(s){
+      var hr=el("tr"),th=el("th",null,s.title.toUpperCase());th.colSpan=2;hr.appendChild(th);tb.appendChild(hr);
+      s.questions.forEach(function(q){
+        var tr=el("tr");tr.appendChild(el("td",null,q[2]));
+        var lab=s.answers.filter(function(o){return o[0]===a[q[0]]})[0];tr.appendChild(el("td",null,lab?lab[1]:""));tb.appendChild(tr);
+      });
+    });
+    ans.appendChild(tb);
+    show("result");
+    if(focus){$("result").scrollIntoView();$("verdict").focus({preventScroll:true})}
+  }
+
+  $("pdf").addEventListener("click",function(){window.print()});
+  $("share").addEventListener("click",function(){
+    var b=$("share"),url=location.origin+location.pathname+"?v="+code();
+    function ok(){b.textContent="Link copied";setTimeout(function(){b.textContent="Copy share link"},2000)}
+    function fallback(){var t=el("input");t.value=url;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){b.textContent="Copy the address bar"}t.remove()}
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(url).then(ok,fallback);else fallback();
+  });
+  $("redo").addEventListener("click",function(){try{history.replaceState(null,"",location.pathname)}catch(e){}a={};$("idea").value=idea=store();show("intro");$("intro").scrollIntoView()});
+
+  /* ---------- open from a shared link or an example ---------- */
+  var p=new URLSearchParams(location.search),ex=EXAMPLES[p.get("ex")];
+  if(ex&&decode(ex.v)){$("idea").value=ex.idea;drawResult(false)}
+  else if(decode(p.get("v")))drawResult(false);
+})();
+</script>
+</body>
+</html>

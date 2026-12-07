@@ -601,5 +601,6 @@ fill('shipped/index.html', { ...chrome('shipped'), shippedtally: shippedTally, s
 fill('upskill/index.html', chrome('learn'));
 fill('factory/index.html', chrome('projects'));
 fill('agents/index.html', chrome('projects'));
+fill('build-an-agent-or-not/index.html', chrome('projects'));
 fill('evals/index.html', { ...chrome('projects'), evalsbody: evalsBody });
 fill('projects/clawdia/architecture/index.html', chrome('projects'));
