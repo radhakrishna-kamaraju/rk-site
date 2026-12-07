@@ -96,4 +96,8 @@ window.SHIPPED = [
   { date: "2026-11-22", tag: "Shipped", title: "Evals for the Ask this site assistant", project: "assistant-evals",
     text: "43 checks, each run three times, covering facts, unknowns, private details and prompt injection. All 129 graded answers passed. The tests also found a real bug: about one answer in ten came back empty.",
     link: "https://radhakrishnakamaraju.com/evals/", linkText: "See the results" },
+
+  { date: "2026-12-07", tag: "Shipped", title: "Agent or Not?", project: "agent-or-not",
+    text: "A go/no-go check before building an AI agent. Four steps and 20 questions: could a script, a single AI call, a prediction model or an existing tool do it instead; is the work agent-shaped; is it worth it; are you ready. The verdict comes with the reasons. It runs in the browser and the verdict is plain rules, not a model.",
+    link: "https://radhakrishnakamaraju.com/agent-or-not/", linkText: "Check your idea" },
 ];
